@@ -26,6 +26,16 @@ let page = read('memory/index.html').replace(/<link rel="stylesheet"[^>]+>/g, ''
   .replaceAll('href="../index.html"', 'href="https://brandonfhuang.com/projects/"')
   .replace('href="../README.md"', 'href="https://github.com/bomberJV/memory-crate/pull/4"')
   .replace('</head>', () => '<style>' + css + '</style></head>');
+// For shared previews, put the requested profiler first even when a viewer strips scripts or URL fragments.
+if (process.argv.includes('--profiler-first')) {
+  const start = page.indexOf('<section id="first-token"');
+  const end = page.indexOf('</section>',start) + '</section>'.length;
+  if (start < 0 || end <= start) throw Error('Missing profiler section');
+  const profiler = page.slice(start,end).replace('<h2 id="ft-title">','<h1 id="ft-title">').replace('token.</em></h2>','token.</em></h1>');
+  page = (page.slice(0,start) + page.slice(end)).replace('<main>', () => '<main>\n' + profiler)
+    .replace('class="skip-link" href="#inference-trace">Skip to the calculator','class="skip-link" href="#first-token">Skip to the token profiler')
+    .replace('<h1 id="calculator-title">Will <em>it fit?</em></h1>', '<h2 id="calculator-title">Will <em>it fit?</em></h2>');
+}
 const recording = read('experiment/recorded-run.json').replace(/</g, '\\u003c');
 page = page.replace('</body>', () => '<script id="record-data" type="application/json">' + recording + '</script></body>');
 const worker = read('memory/observation/device-worker.js').replace(/<\/script/gi, '<\\/script');

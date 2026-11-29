@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101710"><title>Inside an Inference | Memory Crate by Brandon Frank Han-Chween Huang</title><meta name="description" content="Estimate model weights, KV cache and reserve. Compare estimated storage, replay two measured runs, or generate tokens on your device."><link rel="stylesheet" href="../shared/play.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="workload.css"><link rel="stylesheet" href="first-token.css"><script type="module" src="app.js"></script><script type="module" data-narration="memory" data-narration-root="memory-workshop" src="../shared/narration.js"></script><meta name="playground-narration" content="recorded"><noscript><style>.mission-section,.workshop,.precision-section,#storage-note{display:none}</style></noscript></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101710"><title>Inside an Inference | Memory Crate by Brandon Frank Han-Chween Huang</title><meta name="description" content="Estimate model weights, KV cache and reserve. Compare estimated storage, replay three measured runs, or generate tokens on your device."><link rel="stylesheet" href="../shared/play.css"><link rel="stylesheet" href="app.css"><link rel="stylesheet" href="workload.css"><link rel="stylesheet" href="first-token.css"><script type="module" src="app.js"></script><script type="module" data-narration="memory" data-narration-root="memory-workshop" src="../shared/narration.js"></script><meta name="playground-narration" content="recorded"><noscript><style>.mission-section,.workshop,.precision-section,#storage-note{display:none}</style></noscript></head>
 <body><a class="skip-link" href="#inference-trace">Skip to the calculator</a><header><a class="brand" href="../index.html"><b>B.</b>BRANDON FRANK HAN-CHWEEN HUANG</a><a class="back" href="../index.html">← Projects</a></header>
 <main>
 <section id="inference-trace" class="inference-trace" aria-labelledby="calculator-title">
@@ -42,6 +42,16 @@
 <section id="first-token" class="ft" data-record="../experiment/recorded-run.json" data-worker="observation/device-worker.js" aria-labelledby="ft-title">
   
   <div class="ft-head"><h2 id="ft-title">Time to the first <em>token.</em></h2><p>We asked a smaller model how many layers it has. Each run gives it more to read. The input grows from one setting to the model file, then the model and tokenizer files together.</p></div>
+  <div class="ft-record-summary">
+    <h3>Recorded CPU results</h3>
+    <p>The model configuration says 30 layers. Here is what the model returned after reading each input.</p>
+    <dl>
+      <dt>One setting · 64 tokens</dt><dd>129 ms to first token · answered <strong>30</strong></dd>
+      <dt>Model file · 434 tokens</dt><dd>693 ms to first token · answered <strong>30</strong></dd>
+      <dt>Model and tokenizer files · 1,481 tokens</dt><dd>5,416 ms to first token · answered <strong>49</strong></dd>
+    </dl>
+    <a href="https://the-third-conversation.brainyalbatross8.chatgpt.site/profiler/">Open the interactive token profiler in your browser</a>
+  </div>
   <div class="ft-live" hidden>
     <div class="ft-stage">
       <div class="ft-stage-head"><div><p class="ft-instrument">SmolLM2-135M / CPU / FP32</p><h3>Token profiler</h3></div><div><span id="ft-factor"></span><small>first-token time, longest vs. shortest</small></div></div>
@@ -73,7 +83,6 @@
       <p class="ft-links"><button id="ft-download" type="button">Download raw runs</button><a href="https://huggingface.co/HuggingFaceTB/SmolLM2-135M-Instruct/tree/12fd25f77366fa6b3b4b768ec3050bf629380bac">Model and tokenizer</a><a href="https://github.com/bomberJV/memory-crate/pull/4">Experiment source</a></p></div>
     </details>
   </div>
-  <noscript><p>On the same CPU the three median first-token times were 129 ms for one setting, 693 ms for the model file and 5,416 ms for both files. The recorded inputs contained 64, 434 and 1,481 tokens. The first two excerpts end in 30 and the third ends in 49.</p></noscript>
   <a class="ft-down" href="#inference-trace">Back to the 8B memory calculator</a>
 </section>
   <aside class="trace-handoff" aria-labelledby="handoff-title"><h3 id="handoff-title">Beyond memory</h3><p>This calculator estimates storage. The medical AI study evaluates model reliability in a separate experiment.</p><a href="https://github.com/bomberJV/medical-ai-research">Inspect the separate medical AI research ↗</a></aside>

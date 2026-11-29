@@ -186,7 +186,8 @@ export async function mountFirstToken() {
     link.href=url;link.download='first-token-recorded-run.json';link.click();
     window.setTimeout(()=>URL.revokeObjectURL(url),2000);
   };
-  chapter.querySelector('.ft-live').hidden=false;
   configure();
+  chapter.querySelector('.ft-live').hidden=false;
+  chapter.querySelector('.ft-record-summary').hidden=true;
   mountDeviceRun(record, chapter.dataset.worker);
 }

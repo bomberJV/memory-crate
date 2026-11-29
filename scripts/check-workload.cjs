@@ -14,6 +14,9 @@ fs.mkdirSync(output, { recursive: true });
 const single = path.join(temp, 'preview.html');
 execFileSync(process.execPath, [path.join(__dirname, 'build-preview.mjs'), single]);
 const routes = new Map([['/preview.html', single], ['/memory/', path.join(repo, 'memory/index.html')]]);
+const profilerFile = path.join(temp,'profiler.html');
+execFileSync(process.execPath,[path.join(__dirname,'build-preview.mjs'),profilerFile,'--profiler-first']);
+routes.set('/profiler/',profilerFile);
 for (const [directory, names] of Object.entries({
   memory: ['app.js', 'app.css', 'model.js', 'trace.js', 'workload-model.js', 'workload-plot.js', 'workload.js', 'workload.css', 'first-token.css', 'first-token.js'],
   'memory/observation': ['device-run.js','device-worker.js'],
@@ -244,7 +247,23 @@ async function runWorkload(browser, url, phone) {
     await paper.locator('#workload-detail > summary').click();
     assert.match(await paper.locator('.paper-load').innerText(), /40,960 bytes/);
     assert.equal(await paper.locator('#load-play').isVisible(), false);
+    await paper.goto(base + '/profiler/');
+    assert.equal(await paper.locator('main > section').first().getAttribute('id'),'first-token');
+    assert.match(await paper.locator('.ft-record-summary').innerText(),/5,416 ms/);
+    await checkWidth(paper);
     await paper.close();
+    const stripped = await browser.newPage({ hasTouch:true, viewport: { width: 390, height: 844 } });
+    await stripped.route('**/profiler/', route => route.fulfill({contentType:'text/html',body:fs.readFileSync(profilerFile,'utf8').replace(/<script\b[^>]*>[\s\S]*?<\/script>/gi,'')}));
+    await stripped.goto(base+'/profiler/');
+    assert.equal(await stripped.locator('.ft-record-summary strong').last().innerText(),'49');
+    assert.ok(await stripped.getByRole('link',{name:/Open the interactive token profiler/}).isVisible());
+    await stripped.unrouteAll();
+    await stripped.goto(base+'/profiler/');
+    await stripped.locator('#ft-play').waitFor();
+    assert.equal(await stripped.locator('.ft-record-summary').isVisible(),false);
+    await stripped.locator('#ft-bundle').tap();
+    assert.equal(await stripped.locator('#ft-inspect-run').inputValue(),'bundle');
+    await stripped.close();
     console.log('Passed workload replay, byte boundary, schedule, precision, trim, input, responsive layout, keyboard, touch, static fallback and workshop checks.');
   } finally {
     if (browser) await browser.close();
