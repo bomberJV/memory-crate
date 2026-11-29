@@ -9,7 +9,7 @@ export function mountDeviceRun(record, workerPath) {
   }
   input.value = 'short';
   function showHostedLink() {
-    const host = 'https://the-third-conversation.brainyalbatross8.chatgpt.site/';
+    const host = 'https://brandonfhuang.com/projects/play/memory/first-token/';
     if (location.origin === new URL(host).origin || el('hosted-device-link')) return;
     const link = document.createElement('a');
     link.id = 'hosted-device-link';

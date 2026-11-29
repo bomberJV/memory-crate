@@ -19,7 +19,9 @@ async function verify() {
         assert.match(await page.locator('[data-case=bundle] .ft-answer').innerText(), /49/);
       } else {
         assert.match(await page.locator('.ft-record-summary').innerText(), /5,416 ms/);
-        assert.ok(await page.getByRole('link',{name:/Open the interactive token profiler/}).isVisible());
+        const publicLink = page.getByRole('link',{name:/Open the interactive token profiler/});
+        assert.ok(await publicLink.isVisible());
+        assert.equal(await publicLink.getAttribute('href'),'https://brandonfhuang.com/projects/play/memory/first-token/');
       }
       assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
       await page.close();
