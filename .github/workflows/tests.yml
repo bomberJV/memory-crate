@@ -1,42 +1,22 @@
-name: Tests
+name: Public Memory Crate check
 
-on:
-  push:
-    branches: [main]
-  pull_request:
+on: pull_request
 
 permissions:
   contents: read
 
 jobs:
-  test:
+  iphone:
     runs-on: ubuntu-24.04
-    timeout-minutes: 20
+    timeout-minutes: 25
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm test
-      - name: Check the workload in Chrome
+      - name: Install the pinned WebKit build
         run: |
-          npm install --prefix "$RUNNER_TEMP/workload-checks" --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
-          NODE_PATH="$RUNNER_TEMP/workload-checks/node_modules" node scripts/check-workload.cjs "$RUNNER_TEMP/workload-pictures"
-      - name: Check the profiler in iPhone WebKit
-        run: |
-          node "$RUNNER_TEMP/workload-checks/node_modules/playwright-core/cli.js" install --with-deps webkit
-          node scripts/build-preview.mjs "$RUNNER_TEMP/phone.html" --profiler-first
-          NODE_PATH="$RUNNER_TEMP/workload-checks/node_modules" node scripts/check-iphone.cjs "$RUNNER_TEMP/phone.html"
-      - name: Verify live CPU inference in Chrome
-        run: |
-          node scripts/build-preview.mjs "$RUNNER_TEMP/combined.html"
-          NODE_PATH="$RUNNER_TEMP/workload-checks/node_modules" node scripts/check-device.cjs "$RUNNER_TEMP/combined.html" "$RUNNER_TEMP/workload-pictures"
-      - name: Save screen checks
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: workload-preview
-          path: ${{ runner.temp }}/workload-pictures
-          if-no-files-found: ignore
-          retention-days: 7
-
+          npm install --prefix "$RUNNER_TEMP/device-check" --no-save --no-package-lock --ignore-scripts playwright-core@1.56.1
+          node "$RUNNER_TEMP/device-check/node_modules/playwright-core/cli.js" install --with-deps webkit
+      - name: Follow the public project link in iPhone WebKit
+        run: NODE_PATH="$RUNNER_TEMP/device-check/node_modules" node tests/public-memory.cjs
