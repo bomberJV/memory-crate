@@ -55,13 +55,14 @@
   <div class="ft-live" hidden>
     <div class="ft-stage">
       <div class="ft-stage-head"><div><p class="ft-instrument">SmolLM2-135M / CPU / FP32</p><h3>Token profiler</h3></div><div><span id="ft-factor"></span><small>first-token time, longest vs. shortest</small></div></div>
-      <div id="ft-axis" class="ft-axis" aria-hidden="true"></div>
-      <div id="ft-lanes"></div>
       <div class="ft-control">
         <button id="ft-play" type="button">Replay all runs</button>
-        <label for="ft-time">Recorded time</label><input id="ft-time" type="range" min="0" max="1000" value="1000" step="1"><output id="ft-clock" for="ft-time"></output>
+        <label for="ft-time">Recorded time</label><input id="ft-time" type="range" min="0" max="1000" value="1000" step="1">
+        <div class="ft-readout"><span id="ft-state">Recording paused</span><span aria-hidden="true"> · </span><span id="ft-clock"></span></div>
         <label class="ft-rate-label" for="ft-speed">Playback</label><select id="ft-speed" aria-label="Playback speed"><option value="0.25">¼×</option><option value="0.5" selected>½×</option><option value="1">1×</option></select>
       </div>
+      <div id="ft-axis" class="ft-axis" aria-hidden="true"></div>
+      <div id="ft-lanes"></div>
       <div class="ft-jumps" aria-label="Inspect a first-token boundary"><span>First token</span><button type="button" id="ft-first">One setting</button><button type="button" id="ft-next">Model file</button><button type="button" id="ft-bundle">Both files</button></div>
     </div>
     <p class="ft-caption" id="ft-caption"></p>
