@@ -25,13 +25,14 @@
 .ft-track .ft-step {background:var(--lane);border-left:2px solid #192417;}
 .ft-cursor {position:absolute;top:0;bottom:0;width:2px;background:#fff;box-shadow:0 0 7px white;}
 .ft-track .ft-shade {position:absolute;top:0;right:0;bottom:0;background:#101710ad;}
-.ft-control {justify-content:start;flex-wrap:wrap;border-top:1px solid var(--ft-line);padding-top:15px;gap:7px 16px;}
+.ft-control {justify-content:start;flex-wrap:wrap;border-top:1px solid var(--ft-line);padding:12px 0;gap:7px 16px;}
 .ft button {background:#20301d;color:var(--ft-ink);border:1px solid #6f855b;border-radius:2px;padding:9px 14px;min-height:40px;font:550 .87rem/1.35 'Segoe UI',sans-serif;}
 .ft button:hover,.ft button[aria-pressed=true] {background:#35492a;color:white;border-color:#cde89d;}
 .ft #ft-play {background:var(--ft-ink);color:#182213;}
 .ft input:focus-visible,.ft :is(button,summary,a):focus-visible {outline:3px solid #d7eeaa;outline-offset:3px;}
-.ft-control label,.ft-control output {font:.79rem/1.4 ui-monospace,monospace;color:var(--ft-soft);}
+.ft-control label,.ft-readout {font:.79rem/1.4 ui-monospace,monospace;color:var(--ft-soft);}
 #ft-time {flex:1;min-width:60px;accent-color:var(--ft-hot);padding:0;cursor:pointer;}
+.ft-readout {display:inline-flex;align-items:baseline;gap:.45ch;white-space:nowrap}
 #ft-clock {min-width:6.5ch;text-align:right;}
 .ft-jumps,.ft-links {justify-content:start;flex-wrap:wrap;gap:8px 16px;margin-top:12px;}
 .ft-jumps button {border:0;border-bottom:1px solid #637654;font-size:.8rem;background:transparent;padding:2px 0;min-height:32px;}
@@ -98,8 +99,8 @@
   .ft-control .ft-rate-label {grid-row:1;grid-column:2}
   .ft-control #ft-speed {grid-row:1;grid-column:3}
   .ft-control label[for=ft-time] {position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden}
-  .ft-control #ft-time {grid-row:2;grid-column:1 / 3;width:100%;min-height:28px;margin:0}
-  .ft-control #ft-clock {grid-row:2;grid-column:3}
+  .ft-control #ft-time {grid-row:2;grid-column:1 / -1;width:100%;min-height:28px;margin:0}
+  .ft-control .ft-readout {grid-row:3;grid-column:1 / -1}
 }
 
 .ft-record-summary {border:1px solid var(--ft-line);padding:16px;background:#101915}

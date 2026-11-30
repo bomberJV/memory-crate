@@ -85,7 +85,7 @@ export async function mountFirstToken() {
       const button = node('button','ft-token',piece);
       button.type = 'button';
       button.setAttribute('aria-label','Token '+(index+1)+', '+JSON.stringify(step.piece)+', ID '+step.id);
-      button.onclick = () => { halt(true); paint(step.end); };
+      button.onclick = () => { paint(step.end); halt(true); };
       return button;
     }));
   }
@@ -129,8 +129,10 @@ export async function mountFirstToken() {
   function halt(resume=false) {
     cancelAnimationFrame(playing);
     playing = 0;
-    paused = resume;
-    id('ft-play').textContent = resume ? 'Resume replay' : 'Replay all runs';
+    const complete = duration > 0 && cursor >= duration;
+    paused = resume && !complete;
+    id('ft-state').textContent = complete ? 'Recording complete' : 'Recording paused';
+    id('ft-play').textContent = paused ? 'Resume replay' : 'Replay all runs';
   }
   function configure() {
     halt();
@@ -158,16 +160,17 @@ export async function mountFirstToken() {
     for (const txt of [names[key],milli(median(first))+' ['+milli(Math.min(...first))+'–'+milli(Math.max(...first))+']',milli(median(decoding)),mib(c.runs[c.shown].steps[0].kvBytes)]) tr.append(node('td','',txt));
     id('ft-stats').append(tr);
   }
-  id('ft-time').oninput = event => { halt(true); paint(Number(event.target.value)*duration/1000); };
+  id('ft-time').oninput = event => { paint(Number(event.target.value)*duration/1000); halt(true); };
   id('ft-inspect-run').onchange = event => { selectRecording(event.target.value); paint(cursor); };
   ['ft-first','ft-next','ft-bundle'].forEach((name, index) => {
-    id(name).onclick = () => { halt(true); selectRecording(lanes[index].key); paint(lanes[index].first); };
+    id(name).onclick = () => { selectRecording(lanes[index].key); paint(lanes[index].first); halt(true); };
   });
   id('ft-play').onclick = () => {
     if (playing) { halt(true); return; }
     const from = paused && cursor<duration ? cursor : 0;
     let previous = performance.now();
     paint(from);
+    id('ft-state').textContent = 'Recording playing';
     id('ft-play').textContent = 'Pause replay';
     function advance(now) {
       const elapsed = Math.max(0, now-previous);
